@@ -88,7 +88,6 @@ header>div[aria-hidden="true"]{background:#0F2A5C !important}
 @media (min-width:769px){.mm-nav a:not(.mm-cta-mobile){color:#E2E8F0 !important}}
 .mm-nav a[aria-current="page"]{color:#F2C46D !important;border-bottom-color:#F2C46D !important}
 footer{background:#0B1E42 !important;margin-top:0 !important;clip-path:none !important;position:relative}
-section[data-screen-label="Page header"] [aria-hidden="true"],section[data-screen-label="Intro"] [aria-hidden="true"]{display:none}
 [style*="aspect-ratio"]{border-radius:0 0 clamp(50px,6vw,100px) 0 !important}
 p,li{text-wrap:balance}
 @media (max-width:700px){.zn-br{display:none}}
@@ -107,6 +106,12 @@ section[data-screen-label="Contact CTA"]{position:relative !important;background
 section[data-screen-label="Contact CTA"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:clamp(50px,6.5vw,96px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0,40 C240,100 480,0 760,40 C1040,80 1240,10 1440,50 L1440,100 L0,100 Z' fill='%230B1E42'/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none;z-index:4}
 
 a[style*="border-radius:4px"],a[style*="border-radius: 4px"]{border-radius:999px !important}
+
+.nx-ey{display:block;font:600 16px/1.3 'Onest',sans-serif;letter-spacing:0.02em;color:#8DB8FF}
+section[data-screen-label="Page header"] div[aria-hidden="true"],section[data-screen-label="Intro"] div[aria-hidden="true"]{display:none}
+section[data-screen-label="Page header"] nav a,section[data-screen-label="Intro"] nav a{color:#8DB8FF !important;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(141,184,255,.5)}
+section[data-screen-label="Page header"] nav [aria-hidden="true"],section[data-screen-label="Intro"] nav [aria-hidden="true"]{display:inline !important;color:#8DB8FF;opacity:.8}
+section[data-screen-label="Page header"] nav>span:not([aria-hidden]),section[data-screen-label="Intro"] nav>span:not([aria-hidden]){color:#FFFFFF !important}
 </style>
 <script src="./image-slot.js"></script>
 </helmet>
@@ -152,7 +157,7 @@ a[style*="border-radius:4px"],a[style*="border-radius: 4px"]{border-radius:999px
         <image-slot id="profile-photo" src="assets/dr-savo-crop.jpg" shape="rect" fit="cover" placeholder="Фотографија на д-р Саво Трајановиќ" style="display:block;width:100%;height:100%"></image-slot>
       </div>
       <div style="flex:1 1 400px;min-width:0">
-        <span style="display:block;font-family:'Oswald',sans-serif;font-size:15px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#60A5FA;margin-bottom:14px">Професионален профил</span>
+        <span class="nx-ey" style="margin-bottom:14px">Професионален профил</span>
         <h1 style="margin:0 0 10px;font-family:'Oswald',sans-serif;font-size:clamp(30px,4vw,48px);line-height:1.1;font-weight:700;letter-spacing:0.01em;text-transform:uppercase;color:#FFFFFF;text-wrap:balance">Д-р Саво Трајановиќ</h1>
         <p style="margin:0;font-size:clamp(15px,1.05vw,18px);font-weight:600;letter-spacing:0.02em;color:#94A3B8">Специјалист по физикална медицина и рехабилитација</p>
       </div>

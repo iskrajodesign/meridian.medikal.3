@@ -335,6 +335,7 @@ html:not(.mm-scrolled) .mm-burger{border-color:rgba(255,255,255,.5) !important}h
 .nx-phases .nx-phase:first-child li{flex:none}
 }
 .mm-nav a[href="#"]:not([aria-current]){color:#E2E8F0 !important;border-bottom-color:transparent !important}
+.nx-more{display:inline-flex;align-items:center;gap:12px;font:600 18px/1 'Onest',sans-serif;color:#0F2A5C;text-decoration:none;padding:6px 0;border-bottom:2px solid #F2C46D}.nx-more span{font-size:22px;line-height:1}
 /* buttons */
 .nx-b1,.nx-b2{display:inline-flex;align-items:center;min-height:54px;padding:0 30px;border-radius:999px;font:600 17px/1 'Onest',sans-serif;text-decoration:none;white-space:nowrap}
 .nx-b1{background:#F2C46D;color:#14264F !important;border:2px solid #F2C46D}
@@ -344,13 +345,14 @@ html:not(.mm-scrolled) .mm-burger{border-color:rgba(255,255,255,.5) !important}h
 .nx-head h2{margin:0 0 14px;font-size:clamp(30px,3.6vw,52px);line-height:1.1}
 .nx-head p{margin:0;font-size:clamp(16px,1.3vw,20px);line-height:1.55;opacity:.85}
 .nx-head2{margin-top:clamp(64px,7vw,110px)}.nx-head2 h3{margin:0 0 12px;font-size:clamp(26px,3vw,42px);line-height:1.12}
-.nx-tag{display:inline-block;margin-bottom:14px;padding:6px 16px;border-radius:999px;background:#F2C46D;color:#14264F;font:600 14px/1.2 'Onest',sans-serif}
+.nx-tag{display:block;margin:0 0 12px;padding:0;background:none;border-radius:0;color:#3F73C4;font:600 16px/1.3 'Onest',sans-serif;letter-spacing:.02em}
+#hero .nx-eye,#uslugi .nx-tag,#faq .nx-tag,#kontakt .nx-tag{color:#8DB8FF}
 /* hero */
 .nx-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,88px)}
 .nx-hero-ph{height:clamp(380px,38vw,600px)}
 .nx-hero-ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:100% 40%;border-radius:0 0 clamp(120px,18vw,280px) 0}
 .nx-hero-tx{padding-right:clamp(20px,8vw,120px)}
-.nx-eye{margin:0 0 16px;font:600 clamp(14px,1.1vw,18px)/1.35 'Onest',sans-serif;color:#F2C46D}
+.nx-eye{margin:0 0 16px;font:600 clamp(15px,1.2vw,18px)/1.35 'Onest',sans-serif;color:#8DB8FF;letter-spacing:.02em}
 .nx-hero h1{margin:0 0 20px;font-size:clamp(34px,4vw,62px);line-height:1.06;color:#fff}
 .nx-lead{margin:0 0 30px;max-width:34em;font-size:clamp(16px,1.3vw,21px);line-height:1.6;color:#D5E0F5}
 /* problems */
@@ -471,7 +473,7 @@ p,.nx-lead,.nx-lead2,.nx-arch p,.nx-sp p,.nx-head p{text-wrap:balance}
 
   <section id="sto-ve-maci" data-screen-label="Problems">
     <div class="nx-wrap">
-      <div class="nx-head"><h2>What’s troubling you?</h2><p>When pain makes everyday life harder, it is important to find the right approach.</p></div>
+      <div class="nx-head"><span class="nx-tag">Symptoms</span><h2>What’s troubling you?</h2><p>When pain makes everyday life harder, it is important to find the right approach.</p></div>
       <div class="nx-arches">
         <a class="nx-arch" href="dijagnozi.html"><span class="nx-arch-img"><img src="../assets/ceka-vrat.jpg" alt="Does your neck hurt?" loading="lazy"></span><h3>Does your neck hurt?</h3><p>Is it hard to turn your head<br>or do you feel tension in your shoulders?</p></a>
         <a class="nx-arch" href="dijagnozi.html"><span class="nx-arch-img"><img src="../assets/ceka-grb.jpg" alt="Does your back hurt?" loading="lazy"></span><h3>Does your back hurt?</h3><p>A sharp pain catches you in the lower back<br>or the pain runs down your legs?</p></a>
@@ -485,7 +487,7 @@ p,.nx-lead,.nx-lead2,.nx-arch p,.nx-sp p,.nx-head p{text-wrap:balance}
 
   <section id="pat" data-screen-label="Process">
     <div class="nx-wrap">
-      <div class="nx-head"><h2>Your path to better movement</h2><p>From the first conversation to the final check-up,<br class="nx-br"> you know what to expect at every stage.</p></div>
+      <div class="nx-head"><span class="nx-tag">Our approach</span><h2>Your path to better movement</h2><p>From the first conversation to the final check-up,<br class="nx-br"> you know what to expect at every stage.</p></div>
       <div class="nx-phases">
         <div class="nx-phase"><div class="nx-ph-top"><em>Phase 1</em><span>Preparation</span><strong>First contact and scheduling</strong></div>
           <ol><li><b>1</b><div><h3>Direct contact and appointment</h3><p>You call us so we can confirm the date and time of the first examination.</p></div></li></ol></div>
@@ -502,9 +504,9 @@ p,.nx-lead,.nx-lead2,.nx-arch p,.nx-sp p,.nx-head p{text-wrap:balance}
 
   <section id="uslugi" data-screen-label="Services">
     <div class="nx-wrap">
-      <div class="nx-head"><h2>Services</h2><p>Modern physical therapies for fast recovery</p></div>
+      <div class="nx-head"><span class="nx-tag">Physical therapy</span><h2>Services</h2><p>Modern physical therapies for fast recovery</p></div>
       <div class="nx-pills"><a href="tretmani.html">Electrotherapy</a><a href="tretmani.html">Sonotherapy</a><a href="tretmani.html">Laser therapy</a><a href="tretmani.html">Magnetotherapy</a><a href="tretmani.html">Kinesitherapy</a><a href="tretmani.html">Medical massage</a></div>
-      <div id="napredni-tretmani" class="nx-head nx-head2"><h3>Specialized treatments</h3><p>We apply modern methods and a personalized approach for every patient.</p></div>
+      <div id="napredni-tretmani" class="nx-head nx-head2"><span class="nx-tag">Advanced methods</span><h3>Specialized treatments</h3><p>We apply modern methods and a personalized approach for every patient.</p></div>
       <div class="nx-spec">
         <a class="nx-sp nx-sp1" href="specijalizirani-tretmani.html#shockwave"><span class="nx-sp-img"><img src="../assets/shockwave.png" alt="Shockwave therapy for the heel" loading="lazy" decoding="async"><em>Acute and chronic pain</em></span><h4>Shockwave therapy</h4><p>For treating calcifications and inflammation</p></a>
         <a class="nx-sp nx-sp2" href="specijalizirani-tretmani.html#kaudalen"><span class="nx-sp-img"><img src="../assets/kaudalen.png" alt="Illustration of a caudal block in the lumbar spine" loading="lazy" decoding="async"><em>SPINE</em></span><h4>Caudal block</h4><p>Treatment for pain in the lower spine and leg</p></a>
@@ -530,7 +532,7 @@ p,.nx-lead,.nx-lead2,.nx-arch p,.nx-sp p,.nx-head p{text-wrap:balance}
   <section id="faq" data-screen-label="FAQ" style="position:relative;z-index:3;margin-top:calc(-1*clamp(48px,8vw,120px));background:#0F172A;clip-path:polygon(0 clamp(48px,8vw,120px),100% 0,100% calc(100% - clamp(40px,6vw,88px)),0 100%);padding:calc(clamp(56px,7vw,96px) + clamp(48px,8vw,120px)) 8% calc(clamp(56px,7vw,96px) + clamp(40px,6vw,88px))">
     <div style="max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:32px">
       <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px">
-        <span style="font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#7DB4FF">Useful information</span>
+        <span class="nx-tag">Useful information</span>
         <h2 style="margin:0;font-family:'Oswald',sans-serif;font-size:clamp(26px,2.8vw,40px);line-height:1.15;font-weight:700;letter-spacing:0.02em;text-transform:uppercase;color:#FFFFFF;text-wrap:balance">Questions and answers</h2>
       </div>
       <div style="display:flex;flex-direction:column;gap:12px">
@@ -679,14 +681,14 @@ p,.nx-lead,.nx-lead2,.nx-arch p,.nx-sp p,.nx-head p{text-wrap:balance}
         <p>More than 20 years of experience in rehabilitation, pain treatment and recovery. Dedicated care for your health with the most modern methods.</p>
         <h3>Types of therapies for multiple diagnoses</h3>
         <ul><li>Lumbago, disc disease</li><li>Sciatica</li><li>Spondylosis</li><li>Scoliosis</li><li>Neuralgias</li><li>Myalgias</li></ul>
-        <a href="za-nas.html" class="nx-b1">See more</a>
+        <a href="za-nas.html" class="nx-more">Read more<span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
 
   <section id="kontakt" data-screen-label="Contact">
     <div class="nx-wrap">
-      <div class="nx-head"><h2>Contact</h2><p>Come and visit us. We are here for you.</p></div>
+      <div class="nx-head"><span class="nx-tag">Visit us</span><h2>Contact</h2><p>Come and visit us. We are here for you.</p></div>
       <div class="nx-contact">
         <div class="nx-rows">
           <a href="tel:+38922033433"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"  stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg></i><span><small>Phone</small>+389 2 2033433</span></a>
