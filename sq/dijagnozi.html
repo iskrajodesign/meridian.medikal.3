@@ -24,6 +24,12 @@
 <meta name="twitter:image" content="https://meridianmedikal.mk/assets/og-sq.png">
 <script>(function(){var d=document.documentElement,f=function(){var y=Math.max(window.pageYOffset||0,d.scrollTop||0,document.body?document.body.scrollTop:0);d.classList.toggle("mm-scrolled",y>24)};document.addEventListener("scroll",f,{passive:true,capture:true});window.addEventListener("load",f);f()})();</script>
 <script>(function(){var K="mm-scroll:"+location.pathname;function y(){return Math.max(window.pageYOffset||0,document.documentElement.scrollTop||0,document.body?document.body.scrollTop:0)}function save(){try{sessionStorage.setItem(K,String(y()))}catch(e){}}addEventListener("pagehide",save);document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a)save();var m=e.target.closest&&e.target.closest(".mm-nav a");if(m){var t=document.querySelector(".mm-nav-toggle");if(t)t.checked=false;if(m.getAttribute("href")==="#"){document.body.scrollTop=0;window.scrollTo(0,0)}}},true);try{history.scrollRestoration="manual"}catch(e){}var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(n&&n.type==="back_forward"&&!location.hash){var t=parseInt(sessionStorage.getItem(K)||"0",10);if(t>0){var c=0,iv=setInterval(function(){c++;var h=Math.max(document.documentElement.scrollHeight,document.body?document.body.scrollHeight:0);if(h>t+200||c>40){document.body.scrollTop=t;window.scrollTo(0,t);clearInterval(iv)}},100)}}})();</script>
+<script>(function(){var L=(document.documentElement.lang||"mk").slice(0,2),T={mk:["Закажете преглед по телефон","Telefoni","Celulari","Mbyll"],en:["Book an appointment by phone","Phone","Mobile","Close"],sq:["Rezervoni vizitën me telefon","Telefon","Celular","Mbyll"]}[L]||[];
+var N=[["Viber +389 76 225588","viber://chat?number=%2B38976225588","Viber"],["+389 2 2033433","tel:+38922033433",T[1]],["+389 76 225588","tel:+38976225588",T[2]]];
+function open(){if(document.getElementById("mm-call"))return;var o=document.createElement("div");o.id="mm-call";o.className="mm-call";
+o.innerHTML='<div class="mm-call-box" role="dialog" aria-modal="true"><button type="button" class="mm-call-x" aria-label="'+T[3]+'">&times;</button><p class="mm-call-t">'+T[0]+'</p>'+N.map(function(n){return '<a class="mm-call-b" href="'+n[1]+'"><small>'+n[2]+'</small><span>'+n[0]+'</span></a>'}).join("")+'</div>';
+o.addEventListener("click",function(e){if(e.target===o||e.target.className==="mm-call-x")o.remove()});document.body.appendChild(o)}
+document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"";if(h.slice(-8)!=="#kontakt"||a.hasAttribute("data-scroll"))return;ev.preventDefault();ev.stopImmediatePropagation();var t=document.querySelector(".mm-nav-toggle");if(t)t.checked=false;open()},true)})();</script>
 <script src="../support.js"></script>
 </head>
 <body>
@@ -96,6 +102,17 @@ section[data-screen-label="Page header"] div[aria-hidden="true"],section[data-sc
 section[data-screen-label="Page header"] nav a,section[data-screen-label="Intro"] nav a{color:#8DB8FF !important;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(141,184,255,.5)}
 section[data-screen-label="Page header"] nav [aria-hidden="true"],section[data-screen-label="Intro"] nav [aria-hidden="true"]{display:inline !important;color:#8DB8FF;opacity:.8}
 section[data-screen-label="Page header"] nav>span:not([aria-hidden]),section[data-screen-label="Intro"] nav>span:not([aria-hidden]){color:#FFFFFF !important}
+
+.mm-call{position:fixed;inset:0;z-index:200;background:rgba(11,30,66,.6);display:flex;align-items:flex-end;justify-content:center}
+.mm-call-box{position:relative;width:100%;max-width:480px;background:#FAF6EE;border-radius:32px 32px 0 0;padding:34px 24px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+.mm-call-t{margin:0 0 6px;padding-right:44px;font:700 22px/1.25 'Bitter',serif;color:#14264F}
+.mm-call-x{position:absolute;top:14px;right:16px;width:40px;height:40px;border:0;border-radius:50%;background:#EFE8DC;color:#14264F;font-size:26px;line-height:1;cursor:pointer}
+.mm-call-b{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 20px;border-radius:999px;background:#F2C46D;color:#14264F;text-decoration:none}
+.mm-call-b+.mm-call-b{background:#0F2A5C;color:#fff}.mm-call-b+.mm-call-b+.mm-call-b{background:#EFE8DC;color:#14264F}
+.mm-call-b small{font:500 13px/1 'Onest',sans-serif;opacity:.8}.mm-call-b span{font:700 20px/1.2 'Onest',sans-serif}
+
+@media (min-width:769px){html:not(.mm-scrolled) .mm-nav a[aria-current="page"]{color:#F2C46D !important;border-bottom-color:#F2C46D !important}}
+@media (min-width:769px) and (max-width:1120px){header .mm-nav{flex:1 1 100% !important;order:5;justify-content:center}}
 </style>
 </helmet>
 <div style="background:#0F172A;color:#FFFFFF;font-family:'Onest',system-ui,sans-serif">
@@ -118,7 +135,8 @@ section[data-screen-label="Page header"] nav>span:not([aria-hidden]),section[dat
           <a href="tretmani.html" style="display:inline-flex;align-items:center;min-height:44px;padding:8px clamp(8px,0.9vw,14px);font-family:'Oswald',sans-serif;font-size:clamp(13px,1vw,17px);font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#E2E8F0;border-bottom:2px solid transparent" style-hover="color:#93C5FD">Trajtimet</a>
           <a href="./#faq" style="display:inline-flex;align-items:center;min-height:44px;padding:8px clamp(8px,0.9vw,14px);font-family:'Oswald',sans-serif;font-size:clamp(13px,1vw,17px);font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#E2E8F0;border-bottom:2px solid transparent" style-hover="color:#93C5FD">Pyetje</a>
           <a href="#" aria-current="page" style="display:inline-flex;align-items:center;min-height:44px;padding:8px clamp(8px,0.9vw,14px);font-family:'Oswald',sans-serif;font-size:clamp(13px,1vw,17px);font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#93C5FD;border-bottom:2px solid #60A5FA">Diagnozat</a>
-          <a href="./#za-nas" style="display:inline-flex;align-items:center;min-height:44px;padding:8px clamp(8px,0.9vw,14px);font-family:'Oswald',sans-serif;font-size:clamp(13px,1vw,17px);font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#E2E8F0;border-bottom:2px solid transparent" style-hover="color:#93C5FD">Rreth nesh</a>
+          <a href="za-nas.html" style="display:inline-flex;align-items:center;min-height:44px;padding:8px clamp(8px,0.9vw,14px);font-family:'Oswald',sans-serif;font-size:clamp(13px,1vw,17px);font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#E2E8F0;border-bottom:2px solid transparent" style-hover="color:#93C5FD">Rreth nesh</a>
+          <a href="./#kontakt" data-scroll="1" style="display:inline-flex;align-items:center;min-height:44px;padding:8px clamp(8px,0.9vw,14px);font-family:'Oswald',sans-serif;font-size:clamp(13px,1vw,17px);font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#E2E8F0;border-bottom:2px solid transparent" style-hover="color:#E2E8F0">Kontakti</a>
           <a href="./#kontakt" class="mm-cta-mobile" style="display:none;align-items:center;justify-content:center;min-height:52px;padding:0 24px;background:#FFFFFF;border:1px solid #334155;border-radius:4px;color:#0F172A;font-family:'Oswald',sans-serif;font-size:16px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase">Rezervoni vizitë</a>
         </nav>
               <nav class="mm-lang" aria-label="Gjuha"><a href="../dijagnozi.html" data-lang="mk" hreflang="mk" lang="mk">MK</a><a href="../en/dijagnozi.html" data-lang="en" hreflang="en" lang="en">EN</a><a href="dijagnozi.html" data-lang="sq" hreflang="sq" lang="sq" aria-current="true">SQ</a></nav>
@@ -128,7 +146,7 @@ section[data-screen-label="Page header"] nav>span:not([aria-hidden]),section[dat
   <section data-screen-label="Page header" style="position:relative;background:#0F2A5C">
     <div aria-hidden="true" style="position:absolute;inset:0;background:radial-gradient(60% 80% at 85% 0%,rgba(37,99,235,0.2) 0%,rgba(37,99,235,0) 70%)"></div>
     <div style="position:relative;padding:clamp(40px,5vw,72px) 8% clamp(40px,4.5vw,64px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px">
-      <nav aria-label="Shtegu i navigimit" style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-bottom:clamp(8px,1.5vw,20px);font-size:14px;color:#94A3B8">
+      <nav aria-label="Shtegu i navigimit" style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-bottom:clamp(8px,1.5vw,20px);font-size:14px;color:#5B6780">
         <a href="./" style="color:#AEBACB" style-hover="color:#FFFFFF">Ballina</a>
         <span aria-hidden="true">/</span>
         <span aria-current="page" style="color:#FFFFFF">Diagnozat</span>
@@ -143,61 +161,61 @@ section[data-screen-label="Page header"] nav>span:not([aria-hidden]),section[dat
     <sc-if value="{{ desktop }}" hint-placeholder-val="{{ true }}">
       <div style="display:grid;grid-template-columns:minmax(260px,0.82fr) minmax(0,1.5fr);gap:clamp(20px,2.6vw,40px);align-items:start">
         <div role="tablist" aria-orientation="vertical" aria-label="Kategoritë e diagnozave" onKeyDown="{{ tabKey }}" style="display:flex;flex-direction:column;gap:8px;position:sticky;top:24px">
-          <button type="button" role="tab" id="tab-0" aria-selected="{{ sel0 }}" aria-controls="panel-0" tabIndex="{{ tIdx0 }}" onClick="{{ pick0 }}" onMouseEnter="{{ pick0 }}" style="width:100%;display:flex;align-items:center;gap:16px;min-height:64px;padding:14px 18px;background:{{ tBg0 }};border:1px solid {{ tBd0 }};border-radius:8px;color:#FFFFFF;text-align:left;font:inherit;cursor:pointer;transition:all 0.25s ease" style-hover="border-color:#3B82F6">
+          <button type="button" role="tab" id="tab-0" aria-selected="{{ sel0 }}" aria-controls="panel-0" tabIndex="{{ tIdx0 }}" onClick="{{ pick0 }}" style="width:100%;display:flex;align-items:center;gap:16px;min-height:64px;padding:14px 18px;background:{{ tBg0 }};border:1px solid {{ tBd0 }};border-radius:8px;color:#FFFFFF;text-align:left;font:inherit;cursor:pointer;transition:all 0.25s ease">
             <span style="flex:none;width:28px;font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;color:{{ tNum0 }};transition:color 0.25s ease">1</span>
             <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
               <span style="font-family:'Oswald',sans-serif;font-size:clamp(15px,1.15vw,18px);line-height:1.25;font-weight:500;letter-spacing:0.03em;text-transform:uppercase;color:{{ tTx0 }};transition:color 0.25s ease;text-wrap:balance">Sëmundjet e shtyllës kurrizore</span>
-              <span style="font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#94A3B8">4 diagnoza</span>
+              <span style="font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#5B6780">4 diagnoza</span>
             </span>
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;opacity:{{ tAr0 }};transform:translateX({{ tAx0 }}px);transition:all 0.25s ease"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14264F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;opacity:{{ tAr0 }};transform:translateX({{ tAx0 }}px);transition:all 0.25s ease"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
           </button>
-          <button type="button" role="tab" id="tab-1" aria-selected="{{ sel1 }}" aria-controls="panel-1" tabIndex="{{ tIdx1 }}" onClick="{{ pick1 }}" onMouseEnter="{{ pick1 }}" style="width:100%;display:flex;align-items:center;gap:16px;min-height:64px;padding:14px 18px;background:{{ tBg1 }};border:1px solid {{ tBd1 }};border-radius:8px;color:#FFFFFF;text-align:left;font:inherit;cursor:pointer;transition:all 0.25s ease" style-hover="border-color:#3B82F6">
+          <button type="button" role="tab" id="tab-1" aria-selected="{{ sel1 }}" aria-controls="panel-1" tabIndex="{{ tIdx1 }}" onClick="{{ pick1 }}" style="width:100%;display:flex;align-items:center;gap:16px;min-height:64px;padding:14px 18px;background:{{ tBg1 }};border:1px solid {{ tBd1 }};border-radius:8px;color:#FFFFFF;text-align:left;font:inherit;cursor:pointer;transition:all 0.25s ease">
             <span style="flex:none;width:28px;font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;color:{{ tNum1 }};transition:color 0.25s ease">2</span>
             <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
               <span style="font-family:'Oswald',sans-serif;font-size:clamp(15px,1.15vw,18px);line-height:1.25;font-weight:500;letter-spacing:0.03em;text-transform:uppercase;color:{{ tTx1 }};transition:color 0.25s ease;text-wrap:balance">Sëmundjet neurologjike</span>
-              <span style="font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#94A3B8">6 diagnoza</span>
+              <span style="font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#5B6780">6 diagnoza</span>
             </span>
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;opacity:{{ tAr1 }};transform:translateX({{ tAx1 }}px);transition:all 0.25s ease"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14264F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;opacity:{{ tAr1 }};transform:translateX({{ tAx1 }}px);transition:all 0.25s ease"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
           </button>
-          <button type="button" role="tab" id="tab-2" aria-selected="{{ sel2 }}" aria-controls="panel-2" tabIndex="{{ tIdx2 }}" onClick="{{ pick2 }}" onMouseEnter="{{ pick2 }}" style="width:100%;display:flex;align-items:center;gap:16px;min-height:64px;padding:14px 18px;background:{{ tBg2 }};border:1px solid {{ tBd2 }};border-radius:8px;color:#FFFFFF;text-align:left;font:inherit;cursor:pointer;transition:all 0.25s ease" style-hover="border-color:#3B82F6">
+          <button type="button" role="tab" id="tab-2" aria-selected="{{ sel2 }}" aria-controls="panel-2" tabIndex="{{ tIdx2 }}" onClick="{{ pick2 }}" style="width:100%;display:flex;align-items:center;gap:16px;min-height:64px;padding:14px 18px;background:{{ tBg2 }};border:1px solid {{ tBd2 }};border-radius:8px;color:#FFFFFF;text-align:left;font:inherit;cursor:pointer;transition:all 0.25s ease">
             <span style="flex:none;width:28px;font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;color:{{ tNum2 }};transition:color 0.25s ease">3</span>
             <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
               <span style="font-family:'Oswald',sans-serif;font-size:clamp(15px,1.15vw,18px);line-height:1.25;font-weight:500;letter-spacing:0.03em;text-transform:uppercase;color:{{ tTx2 }};transition:color 0.25s ease;text-wrap:balance">Sëmundjet degjenerative të nyjeve</span>
-              <span style="font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#94A3B8">3 diagnoza</span>
+              <span style="font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#5B6780">3 diagnoza</span>
             </span>
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;opacity:{{ tAr2 }};transform:translateX({{ tAx2 }}px);transition:all 0.25s ease"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14264F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;opacity:{{ tAr2 }};transform:translateX({{ tAx2 }}px);transition:all 0.25s ease"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
           </button>
-          <button type="button" role="tab" id="tab-3" aria-selected="{{ sel3 }}" aria-controls="panel-3" tabIndex="{{ tIdx3 }}" onClick="{{ pick3 }}" onMouseEnter="{{ pick3 }}" style="width:100%;display:flex;align-items:center;gap:16px;min-height:64px;padding:14px 18px;background:{{ tBg3 }};border:1px solid {{ tBd3 }};border-radius:8px;color:#FFFFFF;text-align:left;font:inherit;cursor:pointer;transition:all 0.25s ease" style-hover="border-color:#3B82F6">
+          <button type="button" role="tab" id="tab-3" aria-selected="{{ sel3 }}" aria-controls="panel-3" tabIndex="{{ tIdx3 }}" onClick="{{ pick3 }}" style="width:100%;display:flex;align-items:center;gap:16px;min-height:64px;padding:14px 18px;background:{{ tBg3 }};border:1px solid {{ tBd3 }};border-radius:8px;color:#FFFFFF;text-align:left;font:inherit;cursor:pointer;transition:all 0.25s ease">
             <span style="flex:none;width:28px;font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;color:{{ tNum3 }};transition:color 0.25s ease">4</span>
             <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
               <span style="font-family:'Oswald',sans-serif;font-size:clamp(15px,1.15vw,18px);line-height:1.25;font-weight:500;letter-spacing:0.03em;text-transform:uppercase;color:{{ tTx3 }};transition:color 0.25s ease;text-wrap:balance">Reumatizmi jashtënyjor</span>
-              <span style="font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#94A3B8">7 diagnoza</span>
+              <span style="font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#5B6780">7 diagnoza</span>
             </span>
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;opacity:{{ tAr3 }};transform:translateX({{ tAx3 }}px);transition:all 0.25s ease"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14264F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;opacity:{{ tAr3 }};transform:translateX({{ tAx3 }}px);transition:all 0.25s ease"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
           </button>
-          <button type="button" role="tab" id="tab-4" aria-selected="{{ sel4 }}" aria-controls="panel-4" tabIndex="{{ tIdx4 }}" onClick="{{ pick4 }}" onMouseEnter="{{ pick4 }}" style="width:100%;display:flex;align-items:center;gap:16px;min-height:64px;padding:14px 18px;background:{{ tBg4 }};border:1px solid {{ tBd4 }};border-radius:8px;color:#FFFFFF;text-align:left;font:inherit;cursor:pointer;transition:all 0.25s ease" style-hover="border-color:#3B82F6">
+          <button type="button" role="tab" id="tab-4" aria-selected="{{ sel4 }}" aria-controls="panel-4" tabIndex="{{ tIdx4 }}" onClick="{{ pick4 }}" style="width:100%;display:flex;align-items:center;gap:16px;min-height:64px;padding:14px 18px;background:{{ tBg4 }};border:1px solid {{ tBd4 }};border-radius:8px;color:#FFFFFF;text-align:left;font:inherit;cursor:pointer;transition:all 0.25s ease">
             <span style="flex:none;width:28px;font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;color:{{ tNum4 }};transition:color 0.25s ease">5</span>
             <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
               <span style="font-family:'Oswald',sans-serif;font-size:clamp(15px,1.15vw,18px);line-height:1.25;font-weight:500;letter-spacing:0.03em;text-transform:uppercase;color:{{ tTx4 }};transition:color 0.25s ease;text-wrap:balance">Çrregullimet ortopedike</span>
-              <span style="font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#94A3B8">4 diagnoza</span>
+              <span style="font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#5B6780">4 diagnoza</span>
             </span>
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;opacity:{{ tAr4 }};transform:translateX({{ tAx4 }}px);transition:all 0.25s ease"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14264F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;opacity:{{ tAr4 }};transform:translateX({{ tAx4 }}px);transition:all 0.25s ease"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
           </button>
-          <button type="button" role="tab" id="tab-5" aria-selected="{{ sel5 }}" aria-controls="panel-5" tabIndex="{{ tIdx5 }}" onClick="{{ pick5 }}" onMouseEnter="{{ pick5 }}" style="width:100%;display:flex;align-items:center;gap:16px;min-height:64px;padding:14px 18px;background:{{ tBg5 }};border:1px solid {{ tBd5 }};border-radius:8px;color:#FFFFFF;text-align:left;font:inherit;cursor:pointer;transition:all 0.25s ease" style-hover="border-color:#3B82F6">
+          <button type="button" role="tab" id="tab-5" aria-selected="{{ sel5 }}" aria-controls="panel-5" tabIndex="{{ tIdx5 }}" onClick="{{ pick5 }}" style="width:100%;display:flex;align-items:center;gap:16px;min-height:64px;padding:14px 18px;background:{{ tBg5 }};border:1px solid {{ tBd5 }};border-radius:8px;color:#FFFFFF;text-align:left;font:inherit;cursor:pointer;transition:all 0.25s ease">
             <span style="flex:none;width:28px;font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;color:{{ tNum5 }};transition:color 0.25s ease">6</span>
             <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
               <span style="font-family:'Oswald',sans-serif;font-size:clamp(15px,1.15vw,18px);line-height:1.25;font-weight:500;letter-spacing:0.03em;text-transform:uppercase;color:{{ tTx5 }};transition:color 0.25s ease;text-wrap:balance">Terapia fizike në traumatologji dhe kirurgji</span>
-              <span style="font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#94A3B8">5 diagnoza</span>
+              <span style="font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#5B6780">5 diagnoza</span>
             </span>
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;opacity:{{ tAr5 }};transform:translateX({{ tAx5 }}px);transition:all 0.25s ease"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14264F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;opacity:{{ tAr5 }};transform:translateX({{ tAx5 }}px);transition:all 0.25s ease"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
           </button>
-          <button type="button" role="tab" id="tab-6" aria-selected="{{ sel6 }}" aria-controls="panel-6" tabIndex="{{ tIdx6 }}" onClick="{{ pick6 }}" onMouseEnter="{{ pick6 }}" style="width:100%;display:flex;align-items:center;gap:16px;min-height:64px;padding:14px 18px;background:{{ tBg6 }};border:1px solid {{ tBd6 }};border-radius:8px;color:#FFFFFF;text-align:left;font:inherit;cursor:pointer;transition:all 0.25s ease" style-hover="border-color:#3B82F6">
+          <button type="button" role="tab" id="tab-6" aria-selected="{{ sel6 }}" aria-controls="panel-6" tabIndex="{{ tIdx6 }}" onClick="{{ pick6 }}" style="width:100%;display:flex;align-items:center;gap:16px;min-height:64px;padding:14px 18px;background:{{ tBg6 }};border:1px solid {{ tBd6 }};border-radius:8px;color:#FFFFFF;text-align:left;font:inherit;cursor:pointer;transition:all 0.25s ease">
             <span style="flex:none;width:28px;font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;color:{{ tNum6 }};transition:color 0.25s ease">7</span>
             <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
               <span style="font-family:'Oswald',sans-serif;font-size:clamp(15px,1.15vw,18px);line-height:1.25;font-weight:500;letter-spacing:0.03em;text-transform:uppercase;color:{{ tTx6 }};transition:color 0.25s ease;text-wrap:balance">Terapia fizike për sëmundjet reumatizmale</span>
-              <span style="font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#94A3B8">3 diagnoza</span>
+              <span style="font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#5B6780">3 diagnoza</span>
             </span>
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;opacity:{{ tAr6 }};transform:translateX({{ tAx6 }}px);transition:all 0.25s ease"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14264F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;opacity:{{ tAr6 }};transform:translateX({{ tAx6 }}px);transition:all 0.25s ease"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
           </button>
         </div>
         <div style="display:grid;min-width:0">
@@ -321,7 +339,7 @@ section[data-screen-label="Page header"] nav>span:not([aria-hidden]),section[dat
               <span style="flex:none;font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;color:#60A5FA">1</span>
               <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
                 <span style="font-family:'Oswald',sans-serif;font-size:18px;line-height:1.25;font-weight:500;letter-spacing:0.03em;text-transform:uppercase;color:#FFFFFF;overflow-wrap:break-word">Sëmundjet e shtyllës kurrizore</span>
-                <span style="font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#94A3B8">4 diagnoza</span>
+                <span style="font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#5B6780">4 diagnoza</span>
               </span>
               <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;transform:rotate({{ rot0 }}deg);transition:transform 0.35s ease"><path d="m6 9 6 6 6-6"></path></svg>
             </button>
@@ -343,7 +361,7 @@ section[data-screen-label="Page header"] nav>span:not([aria-hidden]),section[dat
               <span style="flex:none;font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;color:#60A5FA">2</span>
               <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
                 <span style="font-family:'Oswald',sans-serif;font-size:18px;line-height:1.25;font-weight:500;letter-spacing:0.03em;text-transform:uppercase;color:#FFFFFF;overflow-wrap:break-word">Sëmundjet neurologjike</span>
-                <span style="font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#94A3B8">6 diagnoza</span>
+                <span style="font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#5B6780">6 diagnoza</span>
               </span>
               <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;transform:rotate({{ rot1 }}deg);transition:transform 0.35s ease"><path d="m6 9 6 6 6-6"></path></svg>
             </button>
@@ -367,7 +385,7 @@ section[data-screen-label="Page header"] nav>span:not([aria-hidden]),section[dat
               <span style="flex:none;font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;color:#60A5FA">3</span>
               <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
                 <span style="font-family:'Oswald',sans-serif;font-size:18px;line-height:1.25;font-weight:500;letter-spacing:0.03em;text-transform:uppercase;color:#FFFFFF;overflow-wrap:break-word">Sëmundjet degjenerative të nyjeve</span>
-                <span style="font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#94A3B8">3 diagnoza</span>
+                <span style="font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#5B6780">3 diagnoza</span>
               </span>
               <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;transform:rotate({{ rot2 }}deg);transition:transform 0.35s ease"><path d="m6 9 6 6 6-6"></path></svg>
             </button>
@@ -388,7 +406,7 @@ section[data-screen-label="Page header"] nav>span:not([aria-hidden]),section[dat
               <span style="flex:none;font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;color:#60A5FA">4</span>
               <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
                 <span style="font-family:'Oswald',sans-serif;font-size:18px;line-height:1.25;font-weight:500;letter-spacing:0.03em;text-transform:uppercase;color:#FFFFFF;overflow-wrap:break-word">Reumatizmi jashtënyjor</span>
-                <span style="font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#94A3B8">7 diagnoza</span>
+                <span style="font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#5B6780">7 diagnoza</span>
               </span>
               <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;transform:rotate({{ rot3 }}deg);transition:transform 0.35s ease"><path d="m6 9 6 6 6-6"></path></svg>
             </button>
@@ -413,7 +431,7 @@ section[data-screen-label="Page header"] nav>span:not([aria-hidden]),section[dat
               <span style="flex:none;font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;color:#60A5FA">5</span>
               <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
                 <span style="font-family:'Oswald',sans-serif;font-size:18px;line-height:1.25;font-weight:500;letter-spacing:0.03em;text-transform:uppercase;color:#FFFFFF;overflow-wrap:break-word">Çrregullimet ortopedike</span>
-                <span style="font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#94A3B8">4 diagnoza</span>
+                <span style="font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#5B6780">4 diagnoza</span>
               </span>
               <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;transform:rotate({{ rot4 }}deg);transition:transform 0.35s ease"><path d="m6 9 6 6 6-6"></path></svg>
             </button>
@@ -435,7 +453,7 @@ section[data-screen-label="Page header"] nav>span:not([aria-hidden]),section[dat
               <span style="flex:none;font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;color:#60A5FA">6</span>
               <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
                 <span style="font-family:'Oswald',sans-serif;font-size:18px;line-height:1.25;font-weight:500;letter-spacing:0.03em;text-transform:uppercase;color:#FFFFFF;overflow-wrap:break-word">Terapia fizike në traumatologji dhe kirurgji</span>
-                <span style="font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#94A3B8">5 diagnoza</span>
+                <span style="font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#5B6780">5 diagnoza</span>
               </span>
               <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;transform:rotate({{ rot5 }}deg);transition:transform 0.35s ease"><path d="m6 9 6 6 6-6"></path></svg>
             </button>
@@ -458,7 +476,7 @@ section[data-screen-label="Page header"] nav>span:not([aria-hidden]),section[dat
               <span style="flex:none;font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;color:#60A5FA">7</span>
               <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
                 <span style="font-family:'Oswald',sans-serif;font-size:18px;line-height:1.25;font-weight:500;letter-spacing:0.03em;text-transform:uppercase;color:#FFFFFF;overflow-wrap:break-word">Terapia fizike për sëmundjet reumatizmale</span>
-                <span style="font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#94A3B8">3 diagnoza</span>
+                <span style="font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#5B6780">3 diagnoza</span>
               </span>
               <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;transform:rotate({{ rot6 }}deg);transition:transform 0.35s ease"><path d="m6 9 6 6 6-6"></path></svg>
             </button>
@@ -502,7 +520,7 @@ section[data-screen-label="Page header"] nav>span:not([aria-hidden]),section[dat
             <a href="./#faq" style="font-size:15px;color:#CBD5E1;transition:color 0.25s ease" style-hover="color:#60A5FA">Pyetje</a>
             <a href="#" style="font-size:15px;color:#CBD5E1;transition:color 0.25s ease" style-hover="color:#60A5FA">Diagnozat</a>
             <a href="fzo.html" style="font-size:15px;color:#CBD5E1;transition:color 0.25s ease" style-hover="color:#60A5FA">FSSH</a>
-            <a href="./#za-nas" style="font-size:15px;color:#CBD5E1;transition:color 0.25s ease" style-hover="color:#60A5FA">Rreth nesh</a>
+            <a href="za-nas.html" style="font-size:15px;color:#CBD5E1;transition:color 0.25s ease" style-hover="color:#60A5FA">Rreth nesh</a>
           </nav>
         </div>
         <div style="flex:1.2 1 220px;min-width:220px;display:flex;flex-direction:column;gap:16px">
@@ -563,11 +581,11 @@ class Component extends DCLogic {
       Object.assign(v, {
         ['sel' + i]: a, ['tIdx' + i]: a ? 0 : -1,
         ['pick' + i]: e => { if (e && e.type === 'mouseenter' && !hover) return; if (!a) this.setState({ active: i }); },
-        ['tBg' + i]: a ? '#172554' : '#111827',
-        ['tBd' + i]: a ? '#2563EB' : '#1E293B',
+        ['tBg' + i]: a ? '#E2D6BF' : '#EFE8DC',
+        ['tBd' + i]: a ? '#E2D6BF' : '#EFE8DC',
         ['tSh' + i]: a ? '0 0 0 1px rgba(37,99,235,0.35),0 10px 28px rgba(37,99,235,0.25)' : 'none',
-        ['tNum' + i]: a ? '#93C5FD' : '#60A5FA',
-        ['tTx' + i]: a ? '#FFFFFF' : '#CBD5E1',
+        ['tNum' + i]: a ? '#14264F' : '#3F73C4',
+        ['tTx' + i]: '#14264F',
         ['tAr' + i]: a ? 1 : 0, ['tAx' + i]: a ? 0 : -6,
         ['hid' + i]: !a, ['op' + i]: a ? 1 : 0, ['ty' + i]: a ? 0 : 12, ['vis' + i]: a ? 'visible' : 'hidden',
         ['exp' + i]: o, ['rot' + i]: o ? 180 : 0, ['rows' + i]: o ? '1fr' : '0fr',

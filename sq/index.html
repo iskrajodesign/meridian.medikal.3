@@ -126,10 +126,16 @@ function go(id,smooth){var e=id?document.getElementById(id):null;var b=document.
 document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href");if(h===null)return;var same=h==="#"||(a.hash&&norm(a.pathname)===norm(location.pathname)&&a.host===location.host);if(!same)return;ev.preventDefault();go(h==="#"?"":a.hash.slice(1),true);var t=document.querySelector(".mm-nav-toggle");if(t)t.checked=false},true);
 function clean(){var id=location.hash.slice(1);if(!id)return;setTimeout(function(){go(id,false);history.replaceState(null,"",location.pathname+location.search)},500)}
 window.addEventListener("load",clean)})();</script>
-<script>(function(){var links={},order=["hero","sto-ve-maci","pat","uslugi","svedocenja","faq","za-nas","kontakt"],map={"hero":"home","sto-ve-maci":"home","pat":"pat","faq":"faq"};function L(){document.querySelectorAll(".mm-nav a").forEach(function(a){var h=a.getAttribute("href")||"";if(h==="#")links.home=a;if(h.slice(-4)==="#pat")links.pat=a;if(h.slice(-4)==="#faq")links.faq=a})}
-function set(k){["home","pat","faq"].forEach(function(x){var a=links[x];if(!a)return;if(x===k)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
+<script>(function(){var links={},order=["hero","sto-ve-maci","pat","uslugi","svedocenja","faq","za-nas","kontakt"],map={"hero":"home","sto-ve-maci":"home","pat":"pat","faq":"faq","kontakt":"kontakt"};function L(){document.querySelectorAll(".mm-nav a").forEach(function(a){var h=a.getAttribute("href")||"";if(h==="#")links.home=a;if(h.slice(-4)==="#pat")links.pat=a;if(h.slice(-4)==="#faq")links.faq=a;if(a.hasAttribute("data-scroll"))links.kontakt=a})}
+function set(k){["home","pat","faq","kontakt"].forEach(function(x){var a=links[x];if(!a)return;if(x===k)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
 function f(){if(!links.home)L();var cur="hero";order.forEach(function(id){var e=document.getElementById(id);if(e&&e.getBoundingClientRect().top<=140)cur=id});set(map[cur]||"")}
 document.addEventListener("scroll",f,{passive:true,capture:true});window.addEventListener("load",f);setTimeout(f,600);document.addEventListener("click",function(){setTimeout(f,700)})})();</script>
+<script>(function(){var L=(document.documentElement.lang||"mk").slice(0,2),T={mk:["Закажете преглед по телефон","Telefoni","Celulari","Mbyll"],en:["Book an appointment by phone","Phone","Mobile","Close"],sq:["Rezervoni vizitën me telefon","Telefon","Celular","Mbyll"]}[L]||[];
+var N=[["Viber +389 76 225588","viber://chat?number=%2B38976225588","Viber"],["+389 2 2033433","tel:+38922033433",T[1]],["+389 76 225588","tel:+38976225588",T[2]]];
+function open(){if(document.getElementById("mm-call"))return;var o=document.createElement("div");o.id="mm-call";o.className="mm-call";
+o.innerHTML='<div class="mm-call-box" role="dialog" aria-modal="true"><button type="button" class="mm-call-x" aria-label="'+T[3]+'">&times;</button><p class="mm-call-t">'+T[0]+'</p>'+N.map(function(n){return '<a class="mm-call-b" href="'+n[1]+'"><small>'+n[2]+'</small><span>'+n[0]+'</span></a>'}).join("")+'</div>';
+o.addEventListener("click",function(e){if(e.target===o||e.target.className==="mm-call-x")o.remove()});document.body.appendChild(o)}
+document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"";if(h.slice(-8)!=="#kontakt"||a.hasAttribute("data-scroll"))return;ev.preventDefault();ev.stopImmediatePropagation();var t=document.querySelector(".mm-nav-toggle");if(t)t.checked=false;open()},true)})();</script>
 <script src="../support.js"></script>
 </head>
 <body>
@@ -328,15 +334,13 @@ html:not(.mm-scrolled) .mm-burger{border-color:rgba(255,255,255,.5) !important}h
 .mm-nav a[aria-current="page"]{color:#F2C46D !important;border-bottom-color:#F2C46D !important}
 
 /* fixes 2026-12-23 */
-@media (min-width:1001px){
-.nx-phases{grid-template-rows:auto 1fr}
-.nx-phases .nx-phase{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}
-.nx-phases .nx-phase:first-child ol{justify-content:center}
-.nx-phases .nx-phase:first-child li{flex:none}
 }
 .mm-nav a[href="#"]:not([aria-current]){color:#E2E8F0 !important;border-bottom-color:transparent !important}
 .nx-more{display:inline-flex;align-items:center;gap:12px;font:600 18px/1 'Onest',sans-serif;color:#0F2A5C;text-decoration:none;padding:6px 0;border-bottom:2px solid #F2C46D}.nx-more span{font-size:22px;line-height:1}
 .nx-cta.nx-cta2{background:#16376E;margin-top:clamp(56px,6vw,90px)}
+
+/* soft CTA */
+#pat .nx-cta{background:#EFE8DC;color:#14264F}#pat .nx-cta h3{color:#14264F}#pat .nx-cta p{color:#46536C}#pat .nx-cta .nx-b1{background:#0F2A5C;border-color:#0F2A5C;color:#fff !important}
 /* buttons */
 .nx-b1,.nx-b2{display:inline-flex;align-items:center;min-height:54px;padding:0 30px;border-radius:999px;font:600 17px/1 'Onest',sans-serif;text-decoration:none;white-space:nowrap}
 .nx-b1{background:#F2C46D;color:#14264F !important;border:2px solid #F2C46D}
@@ -426,6 +430,37 @@ p,.nx-lead,.nx-lead2,.nx-arch p,.nx-sp p,.nx-head p{text-wrap:balance}
 .nx-hero{grid-template-columns:1fr;gap:28px}.nx-hero-ph{height:auto;aspect-ratio:1.46/1;margin-right:10vw}.nx-hero-ph img{border-radius:0 0 clamp(80px,24vw,200px) 0}.nx-hero-tx{padding:0 5vw}
 .nx-arches,.nx-spec{grid-template-columns:repeat(2,minmax(0,1fr))}.nx-about,.nx-contact{grid-template-columns:1fr}.nx-about-img{max-width:520px}.nx-cta{border-radius:40px}.nx-map{min-height:340px}}
 @media (max-width:640px){.nx-rev{grid-template-columns:1fr}.nx-spec{grid-template-columns:1fr}.nx-arch h3{font-size:17px}.nx-arch p{font-size:14px}  .nx-sp-img{aspect-ratio:1/.9}.nx-rows a{padding-right:18px}}
+
+.mm-call{position:fixed;inset:0;z-index:200;background:rgba(11,30,66,.6);display:flex;align-items:flex-end;justify-content:center}
+.mm-call-box{position:relative;width:100%;max-width:480px;background:#FAF6EE;border-radius:32px 32px 0 0;padding:34px 24px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+.mm-call-t{margin:0 0 6px;padding-right:44px;font:700 22px/1.25 'Bitter',serif;color:#14264F}
+.mm-call-x{position:absolute;top:14px;right:16px;width:40px;height:40px;border:0;border-radius:50%;background:#EFE8DC;color:#14264F;font-size:26px;line-height:1;cursor:pointer}
+.mm-call-b{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 20px;border-radius:999px;background:#F2C46D;color:#14264F;text-decoration:none}
+.mm-call-b+.mm-call-b{background:#0F2A5C;color:#fff}.mm-call-b+.mm-call-b+.mm-call-b{background:#EFE8DC;color:#14264F}
+.mm-call-b small{font:500 13px/1 'Onest',sans-serif;opacity:.8}.mm-call-b span{font:700 20px/1.2 'Onest',sans-serif}
+
+@media (min-width:769px){html:not(.mm-scrolled) .mm-nav a[aria-current="page"]{color:#F2C46D !important;border-bottom-color:#F2C46D !important}}
+@media (min-width:769px) and (max-width:1120px){header .mm-nav{flex:1 1 100% !important;order:5;justify-content:center}}
+/* phases: one row, long thin arrows */
+.nx-phases{--g:clamp(40px,3.4vw,56px);grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);column-gap:var(--g);row-gap:0;gap:0 var(--g)}
+.nx-phases .nx-phase,.nx-phases .nx-phase ol{display:contents}
+.nx-phases .nx-phase:nth-child(1) .nx-ph-top{grid-column:1;grid-row:1}
+.nx-phases .nx-phase:nth-child(2) .nx-ph-top{grid-column:2/4;grid-row:1}
+.nx-phases .nx-phase:nth-child(3) .nx-ph-top{grid-column:4/6;grid-row:1}
+.nx-phases .nx-phase li{grid-row:2;position:relative;flex:none;padding:20px;min-width:0}
+.nx-phases .nx-phase li h3{font-size:clamp(16px,1.3vw,19px);overflow-wrap:anywhere;hyphens:auto}.nx-phases .nx-phase li p{overflow-wrap:break-word;font-size:15px}
+.nx-phases .nx-phase li::after{content:"";position:absolute;right:calc(var(--g) * -1 + 6px);top:50%;width:calc(var(--g) - 12px);height:2px;background:#0F2A5C;transform:translateY(-50%)}
+.nx-phases .nx-phase li::before{content:"";position:absolute;right:calc(var(--g) * -1 + 6px);top:50%;width:10px;height:10px;border-top:2px solid #0F2A5C;border-right:2px solid #0F2A5C;transform:translateY(-50%) rotate(45deg);transform-origin:center}
+.nx-phases .nx-phase:last-child li:last-child::after,.nx-phases .nx-phase:last-child li:last-child::before{content:none !important}
+@media (max-width:1279px){
+.nx-phases{grid-template-columns:1fr;gap:0}
+.nx-phases .nx-phase .nx-ph-top{grid-column:1 !important;grid-row:auto !important;margin-bottom:18px}
+.nx-phases .nx-phase li{grid-row:auto;margin-bottom:64px}
+.nx-phases .nx-phase:last-child li:last-child{margin-bottom:0}
+.nx-phases .nx-phase li::after{right:auto;left:50%;top:auto;bottom:-52px;width:2px;height:40px;transform:translateX(-50%)}
+.nx-phases .nx-phase li::before{right:auto;left:50%;top:auto;bottom:-52px;transform:translateX(-50%) rotate(135deg);transform-origin:center}
+}
+@media (max-width:520px){.nx-cta .nx-b1{white-space:normal;text-align:center;justify-content:center;width:100%;padding:14px 20px;line-height:1.25;min-height:54px}}
 </style>
 <script src="../image-slot.js"></script>
 </helmet>
@@ -453,6 +488,7 @@ p,.nx-lead,.nx-lead2,.nx-arch p,.nx-sp p,.nx-head p{text-wrap:balance}
         <a href="#faq" style="display:inline-flex;align-items:center;min-height:44px;padding:8px clamp(8px,0.9vw,14px);font-family:'Oswald',sans-serif;font-size:clamp(13px,1vw,17px);font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#E2E8F0;border-bottom:2px solid transparent" style-hover="color:#93C5FD">Pyetje</a>
         <a href="dijagnozi.html" style="display:inline-flex;align-items:center;min-height:44px;padding:8px clamp(8px,0.9vw,14px);font-family:'Oswald',sans-serif;font-size:clamp(13px,1vw,17px);font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#E2E8F0;border-bottom:2px solid transparent" style-hover="color:#93C5FD">Diagnozat</a>
         <a href="za-nas.html" style="display:inline-flex;align-items:center;min-height:44px;padding:8px clamp(8px,0.9vw,14px);font-family:'Oswald',sans-serif;font-size:clamp(13px,1vw,17px);font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#E2E8F0;border-bottom:2px solid transparent" style-hover="color:#93C5FD">Rreth nesh</a>
+        <a href="#kontakt" data-scroll="1" style="display:inline-flex;align-items:center;min-height:44px;padding:8px clamp(8px,0.9vw,14px);font-family:'Oswald',sans-serif;font-size:clamp(13px,1vw,17px);font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#E2E8F0;border-bottom:2px solid transparent" style-hover="color:#E2E8F0">Kontakti</a>
       <a href="#kontakt" class="mm-cta-mobile" style="display:none;align-items:center;justify-content:center;min-height:52px;padding:0 24px;background:#FFFFFF;border:1px solid #334155;border-radius:4px;color:#0F172A;font-family:'Oswald',sans-serif;font-size:16px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase">Rezervoni vizitë</a>
       </nav>
             <nav class="mm-lang" aria-label="Gjuha"><a href="../" data-lang="mk" hreflang="mk" lang="mk">MK</a><a href="../en/" data-lang="en" hreflang="en" lang="en">EN</a><a href="./" data-lang="sq" hreflang="sq" lang="sq" aria-current="true">SQ</a></nav>

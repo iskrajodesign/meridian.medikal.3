@@ -24,6 +24,12 @@
 <meta name="twitter:image" content="https://meridianmedikal.mk/assets/og-sq.png">
 <script>(function(){var d=document.documentElement,f=function(){var y=Math.max(window.pageYOffset||0,d.scrollTop||0,document.body?document.body.scrollTop:0);d.classList.toggle("mm-scrolled",y>24)};document.addEventListener("scroll",f,{passive:true,capture:true});window.addEventListener("load",f);f()})();</script>
 <script>(function(){var K="mm-scroll:"+location.pathname;function y(){return Math.max(window.pageYOffset||0,document.documentElement.scrollTop||0,document.body?document.body.scrollTop:0)}function save(){try{sessionStorage.setItem(K,String(y()))}catch(e){}}addEventListener("pagehide",save);document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a)save();var m=e.target.closest&&e.target.closest(".mm-nav a");if(m){var t=document.querySelector(".mm-nav-toggle");if(t)t.checked=false;if(m.getAttribute("href")==="#"){document.body.scrollTop=0;window.scrollTo(0,0)}}},true);try{history.scrollRestoration="manual"}catch(e){}var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(n&&n.type==="back_forward"&&!location.hash){var t=parseInt(sessionStorage.getItem(K)||"0",10);if(t>0){var c=0,iv=setInterval(function(){c++;var h=Math.max(document.documentElement.scrollHeight,document.body?document.body.scrollHeight:0);if(h>t+200||c>40){document.body.scrollTop=t;window.scrollTo(0,t);clearInterval(iv)}},100)}}})();</script>
+<script>(function(){var L=(document.documentElement.lang||"mk").slice(0,2),T={mk:["Закажете преглед по телефон","Telefoni","Celulari","Mbyll"],en:["Book an appointment by phone","Phone","Mobile","Close"],sq:["Rezervoni vizitën me telefon","Telefon","Celular","Mbyll"]}[L]||[];
+var N=[["Viber +389 76 225588","viber://chat?number=%2B38976225588","Viber"],["+389 2 2033433","tel:+38922033433",T[1]],["+389 76 225588","tel:+38976225588",T[2]]];
+function open(){if(document.getElementById("mm-call"))return;var o=document.createElement("div");o.id="mm-call";o.className="mm-call";
+o.innerHTML='<div class="mm-call-box" role="dialog" aria-modal="true"><button type="button" class="mm-call-x" aria-label="'+T[3]+'">&times;</button><p class="mm-call-t">'+T[0]+'</p>'+N.map(function(n){return '<a class="mm-call-b" href="'+n[1]+'"><small>'+n[2]+'</small><span>'+n[0]+'</span></a>'}).join("")+'</div>';
+o.addEventListener("click",function(e){if(e.target===o||e.target.className==="mm-call-x")o.remove()});document.body.appendChild(o)}
+document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"";if(h.slice(-8)!=="#kontakt"||a.hasAttribute("data-scroll"))return;ev.preventDefault();ev.stopImmediatePropagation();var t=document.querySelector(".mm-nav-toggle");if(t)t.checked=false;open()},true)})();</script>
 <script src="../support.js"></script>
 </head>
 <body>
@@ -105,6 +111,17 @@ section[data-screen-label="Page header"] div[aria-hidden="true"],section[data-sc
 section[data-screen-label="Page header"] nav a,section[data-screen-label="Intro"] nav a{color:#8DB8FF !important;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(141,184,255,.5)}
 section[data-screen-label="Page header"] nav [aria-hidden="true"],section[data-screen-label="Intro"] nav [aria-hidden="true"]{display:inline !important;color:#8DB8FF;opacity:.8}
 section[data-screen-label="Page header"] nav>span:not([aria-hidden]),section[data-screen-label="Intro"] nav>span:not([aria-hidden]){color:#FFFFFF !important}
+
+.mm-call{position:fixed;inset:0;z-index:200;background:rgba(11,30,66,.6);display:flex;align-items:flex-end;justify-content:center}
+.mm-call-box{position:relative;width:100%;max-width:480px;background:#FAF6EE;border-radius:32px 32px 0 0;padding:34px 24px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+.mm-call-t{margin:0 0 6px;padding-right:44px;font:700 22px/1.25 'Bitter',serif;color:#14264F}
+.mm-call-x{position:absolute;top:14px;right:16px;width:40px;height:40px;border:0;border-radius:50%;background:#EFE8DC;color:#14264F;font-size:26px;line-height:1;cursor:pointer}
+.mm-call-b{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 20px;border-radius:999px;background:#F2C46D;color:#14264F;text-decoration:none}
+.mm-call-b+.mm-call-b{background:#0F2A5C;color:#fff}.mm-call-b+.mm-call-b+.mm-call-b{background:#EFE8DC;color:#14264F}
+.mm-call-b small{font:500 13px/1 'Onest',sans-serif;opacity:.8}.mm-call-b span{font:700 20px/1.2 'Onest',sans-serif}
+
+@media (min-width:769px){html:not(.mm-scrolled) .mm-nav a[aria-current="page"]{color:#F2C46D !important;border-bottom-color:#F2C46D !important}}
+@media (min-width:769px) and (max-width:1120px){header .mm-nav{flex:1 1 100% !important;order:5;justify-content:center}}
 </style>
 </helmet>
 <div style="background:#0F172A;color:#FFFFFF;font-family:'Onest',system-ui,sans-serif">
@@ -129,6 +146,7 @@ section[data-screen-label="Page header"] nav>span:not([aria-hidden]),section[dat
         <a href="./#faq" style="display:inline-flex;align-items:center;min-height:44px;padding:8px clamp(8px,0.9vw,14px);font-family:'Oswald',sans-serif;font-size:clamp(13px,1vw,17px);font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#E2E8F0;border-bottom:2px solid transparent" style-hover="color:#93C5FD">Pyetje</a>
         <a href="dijagnozi.html" style="display:inline-flex;align-items:center;min-height:44px;padding:8px clamp(8px,0.9vw,14px);font-family:'Oswald',sans-serif;font-size:clamp(13px,1vw,17px);font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#E2E8F0;border-bottom:2px solid transparent" style-hover="color:#93C5FD">Diagnozat</a>
         <a href="za-nas.html" style="display:inline-flex;align-items:center;min-height:44px;padding:8px clamp(8px,0.9vw,14px);font-family:'Oswald',sans-serif;font-size:clamp(13px,1vw,17px);font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#E2E8F0;border-bottom:2px solid transparent" style-hover="color:#93C5FD">Rreth nesh</a>
+        <a href="./#kontakt" data-scroll="1" style="display:inline-flex;align-items:center;min-height:44px;padding:8px clamp(8px,0.9vw,14px);font-family:'Oswald',sans-serif;font-size:clamp(13px,1vw,17px);font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#E2E8F0;border-bottom:2px solid transparent" style-hover="color:#E2E8F0">Kontakti</a>
       <a href="./#kontakt" class="mm-cta-mobile" style="display:none;align-items:center;justify-content:center;min-height:52px;padding:0 24px;background:#FFFFFF;border:1px solid #334155;border-radius:4px;color:#0F172A;font-family:'Oswald',sans-serif;font-size:16px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase">Rezervoni vizitë</a>
       </nav>
             <nav class="mm-lang" aria-label="Gjuha"><a href="../tretmani.html" data-lang="mk" hreflang="mk" lang="mk">MK</a><a href="../en/tretmani.html" data-lang="en" hreflang="en" lang="en">EN</a><a href="tretmani.html" data-lang="sq" hreflang="sq" lang="sq" aria-current="true">SQ</a></nav>
@@ -153,7 +171,7 @@ section[data-screen-label="Page header"] nav>span:not([aria-hidden]),section[dat
   <section data-screen-label="Services" style="background:#EFE8DC;padding:calc(clamp(8px,1.5vw,24px) + clamp(36px,4.5vw,72px)) 8% calc(clamp(64px,8vw,112px) + clamp(36px,4.5vw,72px)) 8%">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:24px;max-width:1180px;margin:0 auto">
 
-      <article style="display:flex;flex-direction:column;background:#EFE8DC;border:1px solid #D8CFBE;border-radius:0 0 clamp(40px,5vw,72px) 0;overflow:hidden;transition:all 0.3s ease" style-hover="border-color:#0F2A5C;transform:translateY(-4px)">
+      <article style="display:flex;flex-direction:column;background:#EFE8DC;border:1px solid #D8CFBE;border-radius:0 0 clamp(40px,5vw,72px) 0;overflow:hidden;transition:all 0.3s ease">
         <div style="position:relative;aspect-ratio:16/10;overflow:hidden;background:#EFE8DC">
           <img src="../assets/strui.jpg" loading="lazy" decoding="async" alt="Elektroterapia e ekstremiteteve" style="display:block;width:100%;height:100%;object-fit:cover">
         </div>
@@ -163,7 +181,7 @@ section[data-screen-label="Page header"] nav>span:not([aria-hidden]),section[dat
         </div>
       </article>
 
-      <article style="display:flex;flex-direction:column;background:#EFE8DC;border:1px solid #D8CFBE;border-radius:0 0 clamp(40px,5vw,72px) 0;overflow:hidden;transition:all 0.3s ease" style-hover="border-color:#0F2A5C;transform:translateY(-4px)">
+      <article style="display:flex;flex-direction:column;background:#EFE8DC;border:1px solid #D8CFBE;border-radius:0 0 clamp(40px,5vw,72px) 0;overflow:hidden;transition:all 0.3s ease">
         <div style="position:relative;aspect-ratio:16/10;overflow:hidden;background:#EFE8DC">
           <img src="../assets/ultrazvuk.jpg" loading="lazy" decoding="async" alt="Sonoterapia e gjurit" style="display:block;width:100%;height:100%;object-fit:cover">
         </div>
@@ -173,7 +191,7 @@ section[data-screen-label="Page header"] nav>span:not([aria-hidden]),section[dat
         </div>
       </article>
 
-      <article style="display:flex;flex-direction:column;background:#EFE8DC;border:1px solid #D8CFBE;border-radius:0 0 clamp(40px,5vw,72px) 0;overflow:hidden;transition:all 0.3s ease" style-hover="border-color:#0F2A5C;transform:translateY(-4px)">
+      <article style="display:flex;flex-direction:column;background:#EFE8DC;border:1px solid #D8CFBE;border-radius:0 0 clamp(40px,5vw,72px) 0;overflow:hidden;transition:all 0.3s ease">
         <div style="position:relative;aspect-ratio:16/10;overflow:hidden;background:#EFE8DC">
           <img src="../assets/laser.jpg" loading="lazy" decoding="async" alt="Lazeroterapia e pjesës cervikale" style="display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%">
         </div>
@@ -183,7 +201,7 @@ section[data-screen-label="Page header"] nav>span:not([aria-hidden]),section[dat
         </div>
       </article>
 
-      <article style="display:flex;flex-direction:column;background:#EFE8DC;border:1px solid #D8CFBE;border-radius:0 0 clamp(40px,5vw,72px) 0;overflow:hidden;transition:all 0.3s ease" style-hover="border-color:#0F2A5C;transform:translateY(-4px)">
+      <article style="display:flex;flex-direction:column;background:#EFE8DC;border:1px solid #D8CFBE;border-radius:0 0 clamp(40px,5vw,72px) 0;overflow:hidden;transition:all 0.3s ease">
         <div style="position:relative;display:grid;grid-template-columns:1fr 1fr;aspect-ratio:16/10;overflow:hidden;background:#EFE8DC;gap:1px">
           <img src="../assets/magnet.jpg" loading="lazy" decoding="async" alt="Magnetoterapia e kyçit të këmbës" style="display:block;width:100%;height:100%;object-fit:cover">
           <img src="../assets/astar-magnet.jpg" loading="lazy" decoding="async" alt="Magnetoterapia e shpinës dhe belit" style="display:block;width:100%;height:100%;object-fit:cover">
@@ -194,7 +212,7 @@ section[data-screen-label="Page header"] nav>span:not([aria-hidden]),section[dat
         </div>
       </article>
 
-      <article style="display:flex;flex-direction:column;background:#EFE8DC;border:1px solid #D8CFBE;border-radius:0 0 clamp(40px,5vw,72px) 0;overflow:hidden;transition:all 0.3s ease" style-hover="border-color:#0F2A5C;transform:translateY(-4px)">
+      <article style="display:flex;flex-direction:column;background:#EFE8DC;border:1px solid #D8CFBE;border-radius:0 0 clamp(40px,5vw,72px) 0;overflow:hidden;transition:all 0.3s ease">
         <div style="position:relative;aspect-ratio:16/10;overflow:hidden;background:#EFE8DC">
           <img src="../assets/vezbi.jpg" loading="lazy" decoding="async" alt="Kinezioterapia, ushtrime terapeutike" style="display:block;width:100%;height:100%;object-fit:cover">
         </div>
@@ -204,7 +222,7 @@ section[data-screen-label="Page header"] nav>span:not([aria-hidden]),section[dat
         </div>
       </article>
 
-      <article style="display:flex;flex-direction:column;background:#EFE8DC;border:1px solid #D8CFBE;border-radius:0 0 clamp(40px,5vw,72px) 0;overflow:hidden;transition:all 0.3s ease" style-hover="border-color:#0F2A5C;transform:translateY(-4px)">
+      <article style="display:flex;flex-direction:column;background:#EFE8DC;border:1px solid #D8CFBE;border-radius:0 0 clamp(40px,5vw,72px) 0;overflow:hidden;transition:all 0.3s ease">
         <div style="position:relative;aspect-ratio:16/10;overflow:hidden;background:#EFE8DC">
           <img src="../assets/masaza.jpg" loading="lazy" decoding="async" alt="Masazh mjekësor i shpinës" style="display:block;width:100%;height:100%;object-fit:cover">
           
