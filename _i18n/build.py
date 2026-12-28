@@ -13,7 +13,7 @@ DOMAIN = 'https://meridianmedikal.mk/'
 CY = re.compile(r'[А-Яа-яЀ-ӿ]')
 LANGS = ('mk', 'en', 'sq')
 LOCALE = {'mk': 'mk_MK', 'en': 'en_US', 'sq': 'sq_AL'}
-PAGES = ['index.html', 'za-nas.html', 'tretmani.html', 'specijalizirani-tretmani.html',
+PAGES = ['index.html', 'za-nas.html', 'specijalizirani-tretmani.html',
          'dijagnozi.html', 'fzo.html', 'profil-savo.html']
 missing = {}
 
