@@ -9,7 +9,7 @@ import re, json, glob, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
-DOMAIN = 'https://meridianmedikal.mk/'
+DOMAIN = 'https://iskrajodesign.github.io/meridian.medikal.3/'
 CY = re.compile(r'[А-Яа-яЀ-ӿ]')
 LANGS = ('mk', 'en', 'sq')
 LOCALE = {'mk': 'mk_MK', 'en': 'en_US', 'sq': 'sq_AL'}
@@ -93,6 +93,9 @@ def build(page, lang):
     s = re.sub(r'(<meta property="og:url" content=")[^"]*"', lambda m: m.group(1) + url(lang, page) + '"', s)
     s = s.replace('"url": "%s"' % DOMAIN, '"url": "%s%s/"' % (DOMAIN, lang)) if page == 'index.html' else s.replace(
         '"url": "%s%s"' % (DOMAIN, page), '"url": "%s"' % url(lang, page))
+    # breadcrumb item urls point at the language version
+    s = re.sub(r'("item": ")%s(#uslugi)?([\w-]*\.html)?"' % re.escape(DOMAIN),
+               lambda m: m.group(1) + (url(lang, m.group(3)) if m.group(3) else DOMAIN + lang + '/' + (m.group(2) or '')) + '"', s)
     # paths one level down
     s = re.sub(r'(["\'(=])assets/', r'\1../assets/', s)
     s = s.replace('"./support.js"', '"../support.js"').replace('"./image-slot.js"', '"../image-slot.js"')

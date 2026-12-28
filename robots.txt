@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://meridianmedikal.mk/sitemap.xml
+Sitemap: https://iskrajodesign.github.io/meridian.medikal.3/sitemap.xml
