@@ -461,6 +461,11 @@ p,.nx-lead,.nx-lead2,.nx-arch p,.nx-sp p,.nx-head p{text-wrap:balance}
 .nx-phases .nx-phase li::before{right:auto;left:50%;top:auto;bottom:-52px;transform:translateX(-50%) rotate(135deg);transform-origin:center}
 }
 @media (max-width:520px){.nx-cta .nx-b1{white-space:normal;text-align:center;justify-content:center;width:100%;padding:14px 20px;line-height:1.25;min-height:54px}}
+/* straight section edges, equal spacing */
+#hero::after,#sto-ve-maci::after,#pat::after,#uslugi::after,#svedocenja::after,#faq::after,#za-nas::after,#kontakt::after{content:none !important;display:none !important}
+#sto-ve-maci,#pat,#uslugi,#svedocenja,#faq,#za-nas,#kontakt{padding-top:clamp(72px,8vw,120px) !important;padding-bottom:clamp(72px,8vw,120px) !important}
+#hero{padding-bottom:clamp(72px,8vw,120px) !important}
+@media (max-width:1000px){.nx-hero-tx{order:1}.nx-hero-ph{order:2}}
 </style>
 <script src="../image-slot.js"></script>
 </helmet>

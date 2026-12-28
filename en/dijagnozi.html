@@ -113,6 +113,12 @@ section[data-screen-label="Page header"] nav>span:not([aria-hidden]),section[dat
 
 @media (min-width:769px){html:not(.mm-scrolled) .mm-nav a[aria-current="page"]{color:#F2C46D !important;border-bottom-color:#F2C46D !important}}
 @media (min-width:769px) and (max-width:1120px){header .mm-nav{flex:1 1 100% !important;order:5;justify-content:center}}
+/* straight section edges, equal spacing */
+section[data-screen-label]::after{content:none !important;display:none !important}
+section[data-screen-label="Page header"]{padding-bottom:clamp(72px,8vw,120px) !important}
+section[data-screen-label="Diagnoses"]{padding-top:clamp(72px,8vw,120px) !important;padding-bottom:clamp(72px,8vw,120px) !important}
+section[data-screen-label]:not([data-screen-label="Page header"]):not([data-screen-label="Intro"]):not([data-screen-label="Header"]){padding-top:clamp(72px,8vw,120px) !important;padding-bottom:clamp(72px,8vw,120px) !important}
+section[data-screen-label="Intro"]{padding-bottom:clamp(72px,8vw,120px) !important}
 </style>
 </helmet>
 <div style="background:#0F172A;color:#FFFFFF;font-family:'Onest',system-ui,sans-serif">
